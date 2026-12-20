@@ -1,6 +1,6 @@
 # LG ThinQ VLAN proxy
 
-Lightweight Linux SSDP and Wake-on-LAN proxy for controlling an LG webOS television from a trusted network while keeping it on an isolated VLAN.
+Lightweight Linux SSDP and Wake-on-LAN proxy for controlling an LG webOS television from a trusted network while keeping the TV on an isolated VLAN.
 
 ![CI](https://github.com/roelsroels/lg-thinq-proxy/actions/workflows/ci.yml/badge.svg)
 
