@@ -1,0 +1,11 @@
+# Adapt to your actual network before installing.
+[Service]
+IPAddressDeny=any
+IPAddressAllow=192.168.10.0/24
+IPAddressAllow=192.168.20.50/32
+IPAddressAllow=239.255.255.250/32
+RestrictNetworkInterfaces=eth0
+ProtectProc=invisible
+ProcSubset=pid
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
