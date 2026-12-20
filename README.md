@@ -6,6 +6,7 @@ Lightweight Linux SSDP and Wake-on-LAN proxy for controlling an LG webOS televis
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Linux](https://img.shields.io/badge/Platform-Linux-FCC624?logo=linux&logoColor=black)
+
 ![systemd](https://img.shields.io/badge/Service-systemd-555555)
 [![Version](https://img.shields.io/badge/Version-0.1.0-blue)](CHANGELOG.md)
 ![Dependencies](https://img.shields.io/badge/Dependencies-standard%20library-brightgreen)
@@ -17,6 +18,14 @@ Lightweight Linux SSDP and Wake-on-LAN proxy for controlling an LG webOS televis
 ![Wake-on-LAN](https://img.shields.io/badge/Wake--on--LAN-UDP%209-7C3AED)
 ![VLAN](https://img.shields.io/badge/Network-VLAN%20isolation-047857)
 
+## Features
+
+- Discover an LG webOS television from the ThinQ iOS app across VLANs.
+- Route remote control and status traffic directly through the gateway.
+- Forward validated Wake-on-LAN packets as unicast UDP.
+- Preserve guest-to-trusted isolation with narrowly scoped firewall rules.
+- Run as a hardened systemd service with no third-party Python dependencies.
+
 ## How it works
 
 The proxy answers two LG/UPnP SSDP searches with the television's real description URLs. The app connects directly to the television through narrowly scoped firewall rules. ThinQ broadcast wake packets are validated against configured MAC addresses and forwarded as unicast UDP. No general multicast relay, HTTP proxy or external Python dependencies are required.
@@ -27,11 +36,21 @@ The proxy answers two LG/UPnP SSDP searches with the television's real descripti
 
 All addresses are illustrative. The proxy handles discovery and wake only; television control traffic is routed directly through the gateway. No general cross-VLAN multicast forwarding is required.
 
+## Prerequisites
+
+- Linux host on the trusted VLAN with Python 3.10+ and systemd.
+- Stable IPv4 addresses for the proxy and television.
+- LG webOS TV with mobile power-on enabled.
+- Inter-VLAN routing and the [required firewall rules](docs/unifi-firewall.md).
+- Television discovery UUIDs, description ports and wake MAC addresses (see [troubleshooting](docs/troubleshooting.md)).
+
 ## Installation
 
-Requires Linux, Python 3.10+ and systemd. Clone this repository, then:
+Clone the repository and configure the service:
 
 ```sh
+git clone https://github.com/roelsroels/lg-thinq-proxy.git
+cd lg-thinq-proxy
 sudo sh install.sh
 sudo vim /etc/lg-thinq-proxy.conf
 sudo systemctl enable --now lg-thinq-proxy
@@ -41,13 +60,41 @@ Replace all example addresses, UUIDs, description ports and MAC addresses with v
 
 Optional additional systemd restrictions are in systemd/hardening.conf.example. Adapt the addresses and interface before installing as a drop-in.
 
-## Status
+## Tested compatibility
 
-Initial development version 0.1.0. The original implementation was tested with an LG G6 and iOS ThinQ across UniFi VLANs, including short standby wake and service restart. Extended standby and actual host reboot remain unverified. Other models may use different discovery or wake formats.
+| Component | Tested configuration |
+| --- | --- |
+| Television | LG G6 webOS |
+| Mobile app | LG ThinQ for iOS |
+| Gateway | UniFi UXG-Lite |
+| Network | Trusted and isolated TV VLANs |
+| Validation | Discovery, online status, remote control, short standby wake and service restart |
+
+## Limitations
+
+- Version 0.1.0 is the initial development version. The original deployed implementation was tested; other models and app versions may use different discovery or wake formats.
+- Extended standby wake and actual host reboot were not tested.
+- IPv4 only; this is not a general-purpose multicast relay or HTTP proxy.
+- The television must remain reachable through the configured firewall rules.
+
 
 ## Security
 
 Run only on a trusted LAN. SSDP and wake packets are not authenticated; subnet filtering is not authentication. Keep guest-to-trusted initiation blocked. See SECURITY.md.
+
+## Contributing
+
+Compatibility reports, bug reports and pull requests are welcome. Include the television model, app platform, gateway and relevant anonymized logs. Never publish private network identifiers, credentials or unredacted packet captures. Report security issues according to [SECURITY.md](SECURITY.md).
+
+Run the tests before submitting changes:
+
+```sh
+python3 -m unittest discover -s tests
+```
+
+## Support this project
+
+If this project helped you, consider starring the repository or [buying me a coffee](https://buymeacoffee.com/roels).
 
 ## License
 
