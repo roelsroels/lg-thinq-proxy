@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+lg-thinq-proxy.conf
+.env
