@@ -1,0 +1,35 @@
+# LG ThinQ VLAN proxy
+
+Lightweight Linux SSDP and Wake-on-LAN proxy for controlling an LG webOS television from a trusted network while keeping it on an isolated VLAN.
+
+![CI](https://github.com/roelsroels/lg-thinq-proxy/actions/workflows/ci.yml/badge.svg)
+
+## How it works
+
+The proxy answers two LG/UPnP SSDP searches with the television's real description URLs. The app connects directly to the television through narrowly scoped firewall rules. ThinQ broadcast wake packets are validated against configured MAC addresses and forwarded as unicast UDP. No general multicast relay, HTTP proxy or external Python dependencies are required.
+
+## Installation
+
+Requires Linux, Python 3.10+ and systemd. Clone this repository, then:
+
+```sh
+sudo sh install.sh
+sudo vim /etc/lg-thinq-proxy.conf
+sudo systemctl enable --now lg-thinq-proxy
+```
+
+Replace all example addresses, UUIDs, description ports and MAC addresses with values observed on your own network. See [firewall setup](docs/unifi-firewall.md) and [troubleshooting](docs/troubleshooting.md).
+
+Optional additional systemd restrictions are in systemd/hardening.conf.example. Adapt the addresses and interface before installing as a drop-in.
+
+## Status
+
+Initial development version 0.1.0. The original implementation was tested with an LG G6 and iOS ThinQ across UniFi VLANs, including short standby wake and service restart. Extended standby and actual host reboot remain unverified. Other models may use different discovery or wake formats.
+
+## Security
+
+Run only on a trusted LAN. SSDP and wake packets are not authenticated; subnet filtering is not authentication. Keep guest-to-trusted initiation blocked. See SECURITY.md.
+
+## License
+
+MIT.
