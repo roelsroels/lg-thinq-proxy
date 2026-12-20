@@ -3,6 +3,19 @@
 Lightweight Linux SSDP and Wake-on-LAN proxy for controlling an LG webOS television from a trusted network while keeping the TV on an isolated VLAN.
 
 ![CI](https://github.com/roelsroels/lg-thinq-proxy/actions/workflows/ci.yml/badge.svg)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Linux](https://img.shields.io/badge/Platform-Linux-FCC624?logo=linux&logoColor=black)
+![systemd](https://img.shields.io/badge/Service-systemd-555555)
+[![Version](https://img.shields.io/badge/Version-0.1.0-blue)](CHANGELOG.md)
+![Dependencies](https://img.shields.io/badge/Dependencies-standard%20library-brightgreen)
+[![Security policy](https://img.shields.io/badge/Security-policy-blue)](SECURITY.md)
+
+![UniFi](https://img.shields.io/badge/Network-UniFi-0559C9?logo=ubiquiti&logoColor=white)
+![LG webOS](https://img.shields.io/badge/TV-LG%20webOS-A50034?logo=lg&logoColor=white)
+![SSDP](https://img.shields.io/badge/Discovery-SSDP-2563EB)
+![Wake-on-LAN](https://img.shields.io/badge/Wake--on--LAN-UDP%209-7C3AED)
+![VLAN](https://img.shields.io/badge/Network-VLAN%20isolation-047857)
 
 ## How it works
 
