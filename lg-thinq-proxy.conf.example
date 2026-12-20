@@ -1,0 +1,31 @@
+# Replace all illustrative device and network values.
+[network]
+interface = eth0
+local_ip = 192.168.10.2
+local_network = 192.168.10.0/24
+broadcast_ip = 192.168.10.255
+tv_ip = 192.168.20.50
+
+[ssdp]
+multicast_ip = 239.255.255.250
+port = 1900
+cache_max_age = 1800
+
+[webos]
+port = 1524
+uuid = 00000000-0000-4000-8000-000000000001
+server = WebOS/4.1.0 UPnP/1.0
+
+[dlna]
+port = 1864
+uuid = 00000000-0000-4000-8000-000000000002
+server = Linux/i686 UPnP/1,0 DLNADOC/1.50 LGE WebOS TV/Version 0.9
+device_name = [LG] webOS TV
+
+[wol]
+port = 9
+mac_addresses = 02:00:00:00:00:01,02:00:00:00:00:02
+
+[security]
+ssdp_requests_per_second = 20
+wol_requests_per_second = 20
