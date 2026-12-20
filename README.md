@@ -60,6 +60,35 @@ Replace all example addresses, UUIDs, description ports and MAC addresses with v
 
 Optional additional systemd restrictions are in systemd/hardening.conf.example. Adapt the addresses and interface before installing as a drop-in.
 
+## Logging
+
+The service logs to the systemd journal by default using the identifier `lg-thinq-proxy`. Startup, shutdown and validated Wake-on-LAN forwarding are logged at INFO level; routine SSDP responses are logged at DEBUG level and are not shown at the default INFO threshold.
+
+View recent messages or follow the service live:
+
+```sh
+sudo journalctl -u lg-thinq-proxy.service -n 50 --no-pager
+sudo journalctl -u lg-thinq-proxy.service -f
+```
+
+On systems with traditional syslog, the same messages can also appear in `/var/log/syslog` when journal-to-syslog integration is configured:
+
+```sh
+sudo grep 'lg-thinq-proxy' /var/log/syslog
+```
+
+If messages appear in the journal but not in syslog, check whether rsyslog is active and receiving local journal messages. For installations using the system syslog socket, verify that journald has `ForwardToSyslog=yes` and that rsyslog's existing `imuxsock` module does not disable the system socket with `SysSock.Use="off"`. Installations using `imjournal` instead do not require socket forwarding. Do not enable both ingestion paths indiscriminately, as this can duplicate messages.
+
+Test local syslog delivery independently of the proxy:
+
+```sh
+logger -t lg-thinq-proxy-test "Syslog integration test"
+sudo journalctl -t lg-thinq-proxy-test -n 5 --no-pager
+sudo grep 'lg-thinq-proxy-test' /var/log/syslog
+```
+
+Syslog configuration and log retention are managed by the host operating system; no separate Python syslog handler or application log file is required. Review existing rsyslog routing rules before changing host-wide settings. Logs may contain private IP and MAC addresses; anonymize them before sharing.
+
 ## Tested compatibility
 
 | Component | Tested configuration |
