@@ -10,25 +10,7 @@ The proxy answers two LG/UPnP SSDP searches with the television's real descripti
 
 ## Network topology
 
-```mermaid
-flowchart LR
-    subgraph TRUST["Trusted VLAN · 192.168.10.0/24"]
-        APP["iPhone / LG ThinQ"]
-        PROXY["Linux proxy<br/>192.168.10.2<br/>Python + systemd"]
-        APP -->|"SSDP multicast · UDP 1900"| PROXY
-        PROXY -->|"Unicast SSDP response<br/>TV description URL"| APP
-        APP -->|"ThinQ broadcast · UDP 9"| PROXY
-    end
-    FW["UniFi gateway / firewall<br/>Inter-VLAN routing"]
-    subgraph GUEST["Isolated TV VLAN · 192.168.20.0/24"]
-        TV["LG webOS TV<br/>192.168.20.50"]
-    end
-    APP <-->|"TCP control + descriptions<br/>ICMP echo / replies"| FW
-    PROXY -->|"Validated unicast wake · UDP 9"| FW
-    FW <-->|"Permitted control traffic<br/>and return traffic"| TV
-    FW -->|"Unicast wake · UDP 9"| TV
-    TV -.->|"New guest-to-trusted connections blocked"| FW
-```
+![Network topology showing trusted VLAN, Linux proxy, UniFi gateway and isolated LG television](docs/images/network-topology.svg)
 
 All addresses are illustrative. The proxy handles discovery and wake only; television control traffic is routed directly through the gateway. No general cross-VLAN multicast forwarding is required.
 
