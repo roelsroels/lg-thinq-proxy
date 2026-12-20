@@ -1,4 +1,4 @@
-# LG ThinQ VLAN proxy
+# LG ThinQ app VLAN proxy
 
 Lightweight Linux SSDP and Wake-on-LAN proxy for controlling an LG webOS television from a trusted network while keeping the TV on an isolated VLAN.
 
