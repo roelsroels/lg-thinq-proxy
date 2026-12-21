@@ -1,0 +1,23 @@
+[Unit]
+Description=LG ThinQ Static ARP Monitor
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=monitoruser
+ExecStart=/usr/local/sbin/lg-thinq-arp-monitor gatewayadmin 192.168.10.1 192.168.20.50 02:00:00:00:00:02 br20
+TimeoutStartSec=30s
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=lg-thinq-arp-monitor
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+UMask=0077
