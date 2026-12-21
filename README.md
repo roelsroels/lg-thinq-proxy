@@ -8,7 +8,7 @@ Lightweight Linux SSDP and Wake-on-LAN proxy for controlling an LG webOS televis
 ![Linux](https://img.shields.io/badge/Platform-Linux-FCC624?logo=linux&logoColor=black)
 
 ![systemd](https://img.shields.io/badge/Service-systemd-555555)
-[![Version](https://img.shields.io/badge/Version-0.1.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-0.2.0-blue)](CHANGELOG.md)
 ![Dependencies](https://img.shields.io/badge/Dependencies-standard%20library-brightgreen)
 [![Security policy](https://img.shields.io/badge/Security-policy-blue)](SECURITY.md)
 
@@ -60,6 +60,10 @@ Replace all example addresses, UUIDs, description ports and MAC addresses with v
 
 Optional additional systemd restrictions are in systemd/hardening.conf.example. Adapt the addresses and interface before installing as a drop-in.
 
+## Extended standby wake
+
+If the gateway loses its ARP entry while the TV sleeps, unicast wake can fail even when the proxy logs successful forwarding. A permanent neighbour entry resolved this on the tested UXG-Lite. See [extended standby and optional ARP monitor](docs/extended-standby.md) for diagnosis, automatic restoration and independent Home Assistant wake instructions.
+
 ## Logging
 
 The service logs to the systemd journal by default using the identifier `lg-thinq-proxy`. Startup, shutdown and validated Wake-on-LAN forwarding are logged at INFO level; routine SSDP responses are logged at DEBUG level and are not shown at the default INFO threshold.
@@ -97,12 +101,12 @@ Syslog configuration and log retention are managed by the host operating system;
 | Mobile app | LG ThinQ for iOS |
 | Gateway | UniFi UXG-Lite |
 | Network | Trusted and isolated TV VLANs |
-| Validation | Discovery, online status, remote control, short standby wake and service restart |
+| Validation | Discovery, online status, remote control, short and extended standby wake, service restart and automatic ARP restoration (deployed prototype) |
 
 ## Limitations
 
-- Version 0.1.0 is the initial development version. The original deployed implementation was tested; other models and app versions may use different discovery or wake formats.
-- Extended standby wake and actual host reboot were not tested.
+- The original deployed proxy and ARP monitor prototype were tested; other models and app versions may use different discovery or wake formats.
+- Extended standby wake was verified with permanent ARP. Actual host/gateway reboot and firmware upgrade recovery remain untested.
 - IPv4 only; this is not a general-purpose multicast relay or HTTP proxy.
 - The television must remain reachable through the configured firewall rules.
 
