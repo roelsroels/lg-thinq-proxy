@@ -1,0 +1,11 @@
+[Unit]
+Description=Verify LG TV static ARP entry every minute
+
+[Timer]
+OnBootSec=30s
+OnUnitInactiveSec=60s
+AccuracySec=1s
+Unit=lg-thinq-arp-monitor.service
+
+[Install]
+WantedBy=timers.target
